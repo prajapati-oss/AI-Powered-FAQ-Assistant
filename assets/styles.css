@@ -1,0 +1,619 @@
+/*
+  assets/styles.css
+  MSITM College Assistant — Exact UI match
+  Background photo + sky-blue/pink sidebar + MSITM logo inside sidebar top
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+/* ══════════════════════════════════════════════════
+   1. GLOBAL RESET
+══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════
+   2. APP BACKGROUND — real photo with color overlay
+══════════════════════════════════════════════════ */
+
+/* Base colour fallback (shown before/if image loads) */
+[data-testid="stAppViewContainer"] {
+    background:
+        linear-gradient(135deg,
+            rgba(140,200,235,0.55) 0%,
+            rgba(170,190,220,0.40) 40%,
+            rgba(210,170,230,0.50) 75%,
+            rgba(235,165,210,0.55) 100%)
+        !important;
+    background-attachment: fixed !important;
+    min-height: 100vh !important;
+}
+
+/* ══════════════════════════════════════════════════
+   3. STREAMLIT CHROME REMOVAL
+══════════════════════════════════════════════════ */
+
+header,
+[data-testid="stHeader"],
+[data-testid="stDecoration"],
+[data-testid="stBottomBlock"],
+footer {
+    display: none !important;
+    height: 0 !important;
+    visibility: hidden !important;
+}
+
+/* ══════════════════════════════════════════════════
+   4. MAIN CONTENT
+══════════════════════════════════════════════════ */
+
+.block-container {
+    padding-top: 76px !important;
+    padding-bottom: 120px !important;
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+    max-width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+    padding-bottom: 110px !important;
+    background: transparent !important;
+}
+
+/* ══════════════════════════════════════════════════
+   5. SIDEBAR — sky-blue → pink gradient (matches screenshot)
+══════════════════════════════════════════════════ */
+
+[data-testid="stSidebar"] {
+    background: transparent !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: linear-gradient(180deg,
+        #87CEEB 0%,
+        #a0d4ec 20%,
+        #b8d8ee 40%,
+        #d4cce8 60%,
+        #e8c8e8 80%,
+        #F0C0F0 100%) !important;
+    border-right: 1.5px solid rgba(255,255,255,0.65) !important;
+    box-shadow: 4px 0 24px rgba(100,160,210,0.25) !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* Sidebar content padding — space below the logo block */
+section[data-testid="stSidebar"] > div {
+    padding-top: 0 !important;
+}
+
+/* All sidebar text */
+[data-testid="stSidebar"] * {
+    font-family: 'Inter', sans-serif !important;
+    color: #1a2035 !important;
+}
+
+/* ── Sidebar nav buttons — matching screenshot style ── */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100% !important;
+    text-align: left !important;
+    background: transparent !important;
+    color: #1a2035 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1px !important;
+    transition: background 0.18s ease, transform 0.15s ease !important;
+    margin-bottom: 1px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: rgba(255,255,255,0.50) !important;
+    transform: translateX(4px) !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:active {
+    background: rgba(255,255,255,0.70) !important;
+}
+
+/* Sidebar headings */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4 {
+    color: #0a1a3a !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Sidebar form inputs */
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea {
+    background: rgba(255,255,255,0.68) !important;
+    border: 1px solid rgba(255,255,255,0.90) !important;
+    border-radius: 8px !important;
+    color: #1a2035 !important;
+}
+
+[data-testid="stSidebar"] input:focus,
+[data-testid="stSidebar"] textarea:focus {
+    border-color: #6495ED !important;
+    box-shadow: 0 0 0 2px rgba(100,149,237,0.25) !important;
+    outline: none !important;
+}
+
+/* Sidebar tab bar */
+[data-testid="stSidebar"] [data-baseweb="tab-list"] {
+    background: rgba(255,255,255,0.42) !important;
+    border-radius: 9px !important;
+    padding: 3px !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tab"] {
+    border-radius: 7px !important;
+    color: #1a2035 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stSidebar"] [aria-selected="true"] {
+    background: rgba(255,255,255,0.82) !important;
+    color: #0a1a3a !important;
+    font-weight: 600 !important;
+}
+
+/* Dividers */
+[data-testid="stSidebar"] hr {
+    border-color: rgba(26,32,53,0.18) !important;
+    margin: 8px 14px !important;
+}
+
+/* ── LOGO BLOCK — MSITM icon + brand text, pinned inside sidebar ── */
+.sb-logo-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px 14px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    margin-bottom: 4px;
+}
+
+.sb-logo-block img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.88);
+    padding: 5px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.20), 0 0 0 2px rgba(255,255,255,0.70);
+    flex-shrink: 0;
+}
+
+.sb-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.sb-brand .sb-title {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #0a1a3a !important;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+}
+
+.sb-brand .sb-title .sb-accent {
+    color: #c0392b !important;
+}
+
+.sb-brand .sb-sub {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    color: rgba(10,26,58,0.58) !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ── Cboat logo below nav (inside sidebar) ── */
+.sb-cboat {
+    padding: 8px 14px 4px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.sb-cboat img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+/* ══════════════════════════════════════════════════
+   6. TOP BANNER
+══════════════════════════════════════════════════ */
+
+.top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    background: rgba(185,220,240,0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 9998;
+    border-bottom: 1px solid rgba(255,255,255,0.60);
+    box-shadow: 0 2px 16px rgba(120,180,220,0.22);
+}
+
+.top-banner img {
+    height: 44px;
+    width: auto;
+    max-width: 680px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* ══════════════════════════════════════════════════
+   7. CHAT MESSAGES — frosted glass cards
+══════════════════════════════════════════════════ */
+
+[data-testid="stChatMessage"] {
+    max-width: 100% !important;
+    background: rgba(255,255,255,0.52) !important;
+    border: 1px solid rgba(255,255,255,0.80) !important;
+    border-radius: 18px !important;
+    padding: 16px 22px !important;
+    margin-bottom: 12px !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    box-shadow: 0 4px 22px rgba(120,180,220,0.18) !important;
+    animation: msgIn 0.28s ease both !important;
+}
+
+@keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User bubble — light blue tint */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background: rgba(195,225,248,0.58) !important;
+    border-color: rgba(135,206,235,0.60) !important;
+}
+
+/* Assistant bubble — light lavender tint */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+    background: rgba(240,220,248,0.42) !important;
+    border-color: rgba(200,160,220,0.40) !important;
+}
+
+/* Message text */
+[data-testid="stChatMessageContent"] p,
+[data-testid="stChatMessageContent"] span,
+[data-testid="stChatMessageContent"] li,
+[data-testid="stChatMessageContent"] div,
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] span,
+.stMarkdown, .stMarkdown p, .stMarkdown span, .stMarkdown li {
+    color: #0f1b35 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.74 !important;
+}
+
+[data-testid="stChatMessageContent"] strong,
+[data-testid="stChatMessageContent"] b {
+    color: #0a1a3a !important;
+    font-weight: 700 !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+[data-testid="stChatMessageContent"] h1,
+[data-testid="stChatMessageContent"] h2,
+[data-testid="stChatMessageContent"] h3 {
+    color: #0a1a3a !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+[data-testid="stChatMessageContent"] ul { padding-left: 20px !important; }
+[data-testid="stChatMessageContent"] li { margin-bottom: 5px !important; }
+
+[data-testid="stChatMessageContent"] code {
+    background: rgba(100,149,237,0.14) !important;
+    color: #0a1a3a !important;
+    border-radius: 5px !important;
+    padding: 2px 7px !important;
+    font-size: 13px !important;
+    border: 1px solid rgba(100,149,237,0.28) !important;
+}
+
+[data-testid="stChatMessageContent"] pre {
+    background: rgba(255,255,255,0.72) !important;
+    border: 1px solid rgba(100,149,237,0.28) !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════
+   8. CHAT INPUT BAR — frosted glass
+══════════════════════════════════════════════════ */
+
+[data-testid="stChatInput"] {
+    position: fixed !important;
+    bottom: 26px !important;
+    left: 50% !important;
+    transform: translateX(-30%) !important;
+    width: 66% !important;
+    max-width: 860px !important;
+
+    background: rgba(255,255,255,0.62) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    border-radius: 18px !important;
+    border: 1.5px solid rgba(135,206,235,0.70) !important;
+    box-shadow: 0 6px 30px rgba(120,180,220,0.28), 0 2px 8px rgba(0,0,0,0.07) !important;
+    padding: 5px 14px !important;
+    z-index: 999999 !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: rgba(100,149,237,0.85) !important;
+    box-shadow: 0 6px 30px rgba(100,149,237,0.25), 0 0 0 3px rgba(135,206,235,0.18) !important;
+}
+
+[data-testid="stChatInputTextarea"] textarea {
+    color: #0f1b35 !important;
+    background: transparent !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    caret-color: #6495ED !important;
+}
+
+[data-testid="stChatInputTextarea"] textarea::placeholder {
+    color: rgba(15,27,53,0.42) !important;
+    font-style: italic !important;
+}
+
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #6495ED, #87CEEB) !important;
+    border-radius: 11px !important;
+    color: white !important;
+    border: none !important;
+    transition: all 0.2s !important;
+}
+
+[data-testid="stChatInput"] button:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 4px 16px rgba(100,149,237,0.45) !important;
+}
+
+/* ══════════════════════════════════════════════════
+   9. BOTTOM DISCLAIMER
+══════════════════════════════════════════════════ */
+
+.bottom-strip {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: rgba(190,215,235,0.72);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.60);
+    z-index: 999998;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bottom-strip p {
+    color: rgba(15,27,53,0.58) !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+    font-family: 'Inter', sans-serif !important;
+    letter-spacing: 0.3px;
+}
+
+/* ══════════════════════════════════════════════════
+   10. DOWNLOAD BUTTON
+══════════════════════════════════════════════════ */
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: white !important;
+    background: linear-gradient(135deg, #4CAF50, #2ecc71);
+    border-radius: 11px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(46,204,113,0.35);
+    transition: all 0.2s;
+    margin-top: 12px;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(46,204,113,0.50);
+    color: white !important;
+}
+
+/* ══════════════════════════════════════════════════
+   11. ALERTS / EXPANDERS
+══════════════════════════════════════════════════ */
+
+[data-testid="stAlert"] {
+    border-radius: 10px !important;
+    background: rgba(255,255,255,0.60) !important;
+    backdrop-filter: blur(10px) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+[data-testid="stExpander"] {
+    background: rgba(255,255,255,0.50) !important;
+    border: 1px solid rgba(255,255,255,0.80) !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+[data-testid="stExpander"] summary {
+    color: #0a1a3a !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+}
+
+/* ══════════════════════════════════════════════════
+   12. SCROLLBAR
+══════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(100,149,237,0.40);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100,149,237,0.65);
+}
+
+/* ══════════════════════════════════════════════════
+   13. PAGE FADE-IN
+══════════════════════════════════════════════════ */
+
+[data-testid="stMain"] {
+    animation: pageFade 0.4s ease both;
+    background: transparent !important;
+}
+
+@keyframes pageFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════
+   14. HERO WELCOME SCREEN (dark overlay section)
+══════════════════════════════════════════════════ */
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 72vh;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.hero-icon-ring {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8f5a0, #64ffda, #a0e0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 36px rgba(100,255,200,0.30), 0 0 0 6px rgba(255,255,255,0.18);
+    animation: heroFloat 3s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+}
+
+.hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: #f0b429;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 20px rgba(240,180,41,0.25);
+}
+
+.hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.72);
+    margin: 0 0 42px 0;
+    max-width: 440px;
+    line-height: 1.65;
+}
+
+.hero-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+}
+
+.hero-card {
+    background: rgba(18,28,60,0.72);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: left;
+    min-width: 180px;
+    max-width: 210px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+}
+
+.hero-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+
+.hero-card .hc-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-card .hc-example {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.52);
+    line-height: 1.5;
+}
+
+.hc-gold .hc-label { color: #f0b429; }
+.hc-teal .hc-label { color: #64ffda; }
+.hc-white .hc-label { color: #e8eaf6; }
